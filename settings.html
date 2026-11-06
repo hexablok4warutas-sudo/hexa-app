@@ -578,6 +578,19 @@
 
 
 
+
+      <!-- PERSONAL NAVIGATION: available to all HEXA roles -->
+      <section class="settings-section" id="settingsNavigationSection">
+        <div class="settings-section-heading"><span class="settings-section-accent"></span><h2>PERSONALIZATION</h2></div>
+        <div class="hexa-custom-navigation-card">
+          <div class="hexa-custom-nav-title"><span class="hexa-custom-nav-icon">☷</span><div><strong>Navigation Menu</strong><small>Atur 4 shortcut pada dropdown header HEXA</small></div></div>
+          <p class="hexa-custom-nav-info">Main Page, Daily Maintenance, Backlog Monitoring, Settings dan Logout selalu tersedia.</p>
+          <div id="hexaNavSlots" class="hexa-nav-slots"></div>
+          <p id="hexaNavStatus" class="hexa-nav-status" role="status" aria-live="polite"></p>
+          <div class="hexa-nav-actions"><button id="hexaNavSave" type="button">Save Changes</button><button id="hexaNavReset" type="button">Reset Default</button></div>
+        </div>
+      </section>
+
       <!-- =================================================
            LOGOUT
            ================================================= -->
@@ -666,6 +679,7 @@
   <script src="hexa-menu.js"></script>
 
   <script src="hexa-header.js"></script>
+  <script src="hexa-navigation.js"></script>
 
   <script src="settings.js"></script>
 

@@ -77,6 +77,7 @@ async function initializeSettings() {
   document.documentElement.classList.add("settings-profile-ready");
 
   initializeSettingsNavigation();
+  if (window.HEXA_NAV) window.HEXA_NAV.initSettings();
   initializeSettingsLogout();
 
   // Kemudian ambil data paling baru dari Spreadsheet.

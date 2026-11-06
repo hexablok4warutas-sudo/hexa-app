@@ -1292,3 +1292,9 @@ body.theme-orange
   }
 
 }
+
+/* HEXA Personal Navigation - isolated styles */
+.hexa-custom-navigation-card{background:#fff;border:1px solid #d9e6ef;border-radius:22px;padding:24px;box-shadow:0 8px 24px #183d5410}
+.hexa-custom-nav-title{display:flex;align-items:center;gap:15px}.hexa-custom-nav-title strong{display:block;font-size:19px;color:#123b58}.hexa-custom-nav-title small{display:block;margin-top:5px;color:#71818b}.hexa-custom-nav-icon{display:grid;place-items:center;background:#eaf5fc;color:#0072b7;border-radius:14px;width:48px;height:48px;font-size:28px}
+.hexa-custom-nav-info{font-size:13px;color:#657781;margin:18px 0}.hexa-nav-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.hexa-nav-slot label{display:block;font-weight:700;color:#25506b;font-size:13px;margin-bottom:7px}.hexa-nav-slot select{width:100%;min-height:45px;border:1px solid #cbdce8;border-radius:12px;background:white;color:#243746;padding:0 12px;font-size:14px}.hexa-nav-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hexa-nav-actions button{border:0;border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer}.hexa-nav-actions #hexaNavSave{background:#0076bf;color:#fff}.hexa-nav-actions #hexaNavReset{background:#fff3e0;color:#ae6200}.hexa-nav-actions button:disabled{opacity:.55;cursor:wait}.hexa-nav-status{min-height:18px;color:#266585;font-size:13px}.hexa-nav-status[data-error="true"]{color:#bb3434}
+@media(max-width:650px){.hexa-nav-slots{grid-template-columns:1fr}.hexa-custom-navigation-card{padding:16px}}

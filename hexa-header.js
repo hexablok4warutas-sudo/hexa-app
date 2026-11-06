@@ -105,6 +105,7 @@ function initializeHexaHeader() {
   );
 
   initializeHexaProfileAvatar();
+  if (window.HEXA_NAV) window.HEXA_NAV.refreshHeader();
 
 
   console.log(
@@ -285,7 +286,11 @@ function createHexaNavigation(
   // CREATE MENU AUTOMATICALLY
   // ======================================
 
-  menus.forEach(
+  const displayMenus = window.HEXA_NAV
+    ? window.HEXA_NAV.buildMenuList(menus)
+    : menus;
+
+  displayMenus.forEach(
     function (menu) {
 
       if (!menu) {
