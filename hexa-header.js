@@ -288,7 +288,21 @@ function createHexaNavigation(
 
   const displayMenus = window.HEXA_NAV
     ? window.HEXA_NAV.buildMenuList(menus)
-    : menus;
+    : (function () {
+        // Fallback for pages that have not yet loaded hexa-navigation.js.
+        // Never expose the entire registry as header shortcuts.
+        const fixedIds=['daily-maintenance','backlog-monitoring'];
+        const defaultIds=['hexcatalog','fui','news','my-development'];
+        let ids=defaultIds;
+        try {
+          const u=JSON.parse(sessionStorage.getItem('hexaUser')||'null');
+          if(u && u.uniqId){
+            const cached=JSON.parse(localStorage.getItem('hexaNavSlots:'+u.uniqId)||'null');
+            if(Array.isArray(cached)&&cached.length===4&&new Set(cached).size===4) ids=cached;
+          }
+        }catch(_e){}
+        return [...fixedIds,...ids,'settings'].map(id=>menus.find(m=>m.id===id)).filter(Boolean);
+      })();
 
   displayMenus.forEach(
     function (menu) {

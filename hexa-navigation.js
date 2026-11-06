@@ -57,6 +57,12 @@
   }
   function initSettings() {
     const host=document.getElementById('hexaNavSlots'); if(!host || !identity()) return;
+    const toggle=document.getElementById('hexaNavCardToggle');
+    const panel=document.getElementById('hexaNavCardPanel');
+    if(toggle && panel) toggle.addEventListener('click',()=>{
+      const expanded=toggle.getAttribute('aria-expanded')==='true';
+      toggle.setAttribute('aria-expanded',String(!expanded));panel.hidden=expanded;
+    });
     let draft=stored();
     const status=document.getElementById('hexaNavStatus');
     const save=document.getElementById('hexaNavSave'),reset=document.getElementById('hexaNavReset');
