@@ -339,20 +339,72 @@ function daOpenPhotoPreview(file) {
   shade.appendChild(img);
   document.body.appendChild(shade);
 }
+
 async function daCropPhotoLandscape(file) {
-  if (!file?.type?.startsWith("image/")) throw new Error("Pilih file gambar yang valid.");
-  const bitmap = await createImageBitmap(file, {imageOrientation:"from-image"});
+  if (!file?.type?.startsWith("image/")) {
+    throw new Error("Pilih file gambar yang valid.");
+  }
+
+  const bitmap = await createImageBitmap(file, {
+    imageOrientation: "from-image"
+  });
+
   try {
-    const width = bitmap.width, height = bitmap.height;
-    const ratio = 4/3;
+    const width = bitmap.width;
+    const height = bitmap.height;
+    const ratio = 4 / 3;
+
     const cropW = Math.min(width, height * ratio);
     const cropH = cropW / ratio;
+
     const canvas = document.createElement("canvas");
-    canvas.width = 1200; canvas.height = 900;
-    canvas.getContext("2d").drawImage(bitmap,(width-cropW)/2,(height-cropH)/2,cropW,cropH,0,0,1200,900);
-    const blob = await new Promise((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Gagal memproses foto.")),"image/jpeg",.82));
-    return new File([blob], `DA_${Date.now()}_${Math.random().toString(36).slice(2,7)}.jpg`, {type:"image/jpeg"});
-  } finally {bitmap.close();}
+
+    canvas.width = 1000;
+    canvas.height = 750;
+
+    canvas.getContext("2d").drawImage(
+      bitmap,
+      (width - cropW) / 2,
+      (height - cropH) / 2,
+      cropW,
+      cropH,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    let quality = 0.82;
+    let blob;
+
+    do {
+      blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          value => value
+            ? resolve(value)
+            : reject(new Error("Gagal memproses foto.")),
+          "image/jpeg",
+          quality
+        );
+      });
+
+      quality -= 0.1;
+    } while (blob.size > 500000 && quality >= 0.3);
+
+    if (blob.size > 500000) {
+      throw new Error("Ukuran foto masih terlalu besar.");
+    }
+
+    return new File(
+      [blob],
+      `DA_${Date.now()}_${Math.random().toString(36).slice(2,7)}.jpg`,
+      { type: "image/jpeg" }
+    );
+
+  } finally {
+    bitmap.close();
+  }
+
 }
 function daCaptureDraft() {
   const backdrop = document.getElementById("dailyActivityInspectionBackdrop");
