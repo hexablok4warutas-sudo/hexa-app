@@ -122,6 +122,9 @@
       result.events = extracted.events.filter(e => String(e.date || '').slice(0, 7) === period).map(e => ({
         date: e.date, unit: e.unit, hm: e.hm, problem: e.problem
       }));
+      if (result.summary.redo > 0 && !result.events.length) {
+        throw new Error('Dashboard mencatat Redo, tetapi tidak ada Redo Event untuk ' + period + '. Periksa tanggal dan worksheet Redo DBR.');
+      }
       // DBR dapat mencakup breakdown yang dimulai sebelum periode upload.
       // Pertahankan tanggal aslinya; indeks penyimpanan menggunakan period upload.
       if (Array.isArray(extracted.dbr)) result.dbr = extracted.dbr;
@@ -204,6 +207,9 @@
         const saved = await window.HEXA_KPI_SAVE_EXTRACTED({ ...prepared[type], fileId: archive.fileId });
         if (!saved || saved.success !== true || saved.synchronized !== true) throw new Error('Database belum mengonfirmasi sinkronisasi ' + label);
         done.push(type);
+        const update = { period, type, at: Date.now(), id: archive.fileId };
+        try { localStorage.setItem('hexa:kpi:last-sync', JSON.stringify(update)); } catch (_) {}
+        window.dispatchEvent(new CustomEvent('hexa:kpi-saved', { detail: update }));
         setStage(5, 'Memeriksa hasil sinkronisasi', label + ' sudah dikonfirmasi database (' + saved.saved + ' baris).');
         rowStatus(type, 'Arsip & database tersimpan', 'ok');
         progress(base + 44, label + ' tersimpan (' + saved.saved + ' baris; ' + saved.events + ' event)');
