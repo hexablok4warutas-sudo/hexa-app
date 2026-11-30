@@ -123,7 +123,7 @@
         date: e.date, unit: e.unit, hm: e.hm, problem: e.problem
       }));
       if (result.summary.redo > 0 && !result.events.length) {
-        throw new Error('Dashboard mencatat Redo, tetapi tidak ada Redo Event untuk ' + period + '. Periksa tanggal dan worksheet Redo DBR.');
+        console.warn('[HEXA KPI] Dashboard mencatat Redo, tetapi tidak ada Redo Event untuk ' + period + '. Upload dilanjutkan; periksa tanggal dan worksheet Redo DBR.', { extractedEvents: extracted.events.length, sampleDates: extracted.events.slice(0, 10).map(e => e.date) });
       }
       // DBR dapat mencakup breakdown yang dimulai sebelum periode upload.
       // Pertahankan tanggal aslinya; indeks penyimpanan menggunakan period upload.
