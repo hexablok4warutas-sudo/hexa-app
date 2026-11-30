@@ -848,6 +848,23 @@ console.log(
   const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
   const today=new Date();dateInput.value=toISO(today);
   let period='daily',seq=0;
+  function selectUploadedMonth(update) {
+    if (!update || !/^\d{4}-(0[1-9]|1[0-2])$/.test(update.period || '')) return;
+    period='monthly'; dateInput.value=update.period+'-01';
+    root.querySelectorAll('[data-kpi-period]').forEach(btn=>{
+      const active=btn.dataset.kpiPeriod===period;
+      btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));
+    });
+  }
+  let lastSeen='';
+  function checkSync() {
+    try {
+      const raw=localStorage.getItem('hexa:kpi:last-sync')||'';
+      if(raw && raw!==lastSeen){lastSeen=raw;selectUploadedMonth(JSON.parse(raw));return true;}
+    } catch (_) {}
+    return false;
+  }
+  checkSync();
   const fmt=d=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(d);
   const periodRange=()=>{
     const d=parseDate(dateInput.value),a=new Date(d),b=new Date(d);
@@ -1055,7 +1072,7 @@ console.log(
       setText('dmKpiRedo',percent(r.rate));
       setText('dmKpiRedoDetail',`${formatNumber(r.count)} Redo / ${formatNumber(r.unitDM)} Unit DM · Dashboard resmi`);
       renderAchievementChart(a.series);renderBars('dmKpiEgiChart',r.byEgi,false);renderPareto(r.byUnit);renderPica(r.byUnit);
-    }catch(err){if(current!==seq)return;setText('dmKpiSource','Data belum tersedia');console.warn('HEXA KPI:',err.message)}
+    }catch(err){if(current!==seq)return;setText('dmKpiSource','Gagal memuat KPI: '+err.message);clear(el('dmKpiUnitChart'));el('dmKpiUnitChart').append(empty('Gagal memuat Pareto: '+err.message));console.warn('HEXA KPI:',err.message)}
   }
   root.querySelectorAll('[data-kpi-period]').forEach(btn=>btn.addEventListener('click',()=>{
     period=btn.dataset.kpiPeriod;
@@ -1064,6 +1081,8 @@ console.log(
   dateInput.addEventListener('change',()=>{if(dateInput.value)refresh()});
   function move(dir){const d=parseDate(dateInput.value);if(period==='daily')d.setDate(d.getDate()+dir);else if(period==='weekly')d.setDate(d.getDate()+dir*7);else d.setMonth(d.getMonth()+dir);dateInput.value=toISO(d);refresh()}
   el('dmKpiPrev').addEventListener('click',()=>move(-1));el('dmKpiNext').addEventListener('click',()=>move(1));
-  window.addEventListener('hexa:kpi-updated',refresh);
+  window.addEventListener('hexa:kpi-updated',()=>{checkSync();refresh();});
+  window.addEventListener('pageshow',e=>{if(e.persisted){checkSync();refresh();}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSync();refresh();}});
   refresh();
 })();
