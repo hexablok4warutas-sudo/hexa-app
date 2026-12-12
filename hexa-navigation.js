@@ -3,15 +3,23 @@
   'use strict';
   const DEFAULT = ['hexcatalog', 'fui', 'news', 'my-development'];
   const FIXED = ['daily-maintenance', 'backlog-monitoring', 'settings'];
+ 
   const CATALOG = [
     ['hexcatalog', 'HEXCatalog', ['hex-catalog','catalog']],
-    ['fui', 'FUI', []], ['news', 'News', []],
+    ['hexventory', 'HEXVentory', ['hex-ventory','inventory']],
+    ['fui', 'FUI', []],
+    ['news', 'News', []],
     ['my-development', 'My Development', ['development']],
-    ['rotable', 'Rotable', []], ['hexa-games', 'HEXA Games', ['games']],
-    ['daily-outstanding','Daily Outstanding',[]], ['unit-history','Unit History',[]],
-    ['start-inspection','Start Inspection',[]], ['register-backlog','Register Backlog',[]],
+    ['rotable', 'Rotable', []],
+    ['hexa-games', 'HEXA Games', ['games']],
+    ['daily-outstanding','Daily Outstanding',[]],
+    ['unit-history','Unit History',[]],
+    ['start-inspection','Start Inspection',[]],
+    ['register-backlog','Register Backlog',[]],
     ['purchasing-monitoring','Purchasing Monitoring',[]],
     ['smart-schematic','Smart Schematic',['schematic']]
+  ];
+
   ];
   const API = typeof SETTINGS_API_URL !== 'undefined' ? SETTINGS_API_URL :
     'https://script.google.com/macros/s/AKfycbxB6yiEnjsE95F_5FlNhjY731u7CG0KQrPmPu5t2bKFHCaWAx0y2ioicLALH7LX6NeKFg/exec';
