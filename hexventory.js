@@ -34,6 +34,27 @@ function brandRefresh(){brandLabel();brandList.replaceChildren();const q=brandSe
 function brandClose(){brandPanel.hidden=true;brandToggle.setAttribute('aria-expanded','false');}
 brandButton('Select All',()=>{brandValues().forEach(v=>brandSelected.add(v));brandRefresh();render();});brandButton('Clear',()=>{brandSelected.clear();brandRefresh();render();});brandButton('Apply',brandClose);
 brandToggle.onclick=()=>{brandPanel.hidden=!brandPanel.hidden;brandToggle.setAttribute('aria-expanded',String(!brandPanel.hidden));if(!brandPanel.hidden){brandSearch.value='';brandRefresh();brandSearch.focus();}};brandSearch.oninput=brandRefresh;document.addEventListener('click',e=>{if(!brandWrap.contains(e.target))brandClose();});brandWrap.addEventListener('keydown',e=>{if(e.key==='Escape'){brandClose();brandToggle.focus();}});brandLabel();
+// Responsive stock filter layout; transaction forms are unaffected.
+const hvFilterBar=search.closest('.hv-filters');
+hvFilterBar.classList.add('hv-stock-filterbar');
+brandWrap.classList.add('hv-stock-brand');descWrap.classList.add('hv-stock-description');
+brandPanel.classList.add('hv-stock-dropdown');descPanel.classList.add('hv-stock-dropdown');
+brandToggle.classList.add('hv-stock-toggle');descToggle.classList.add('hv-stock-toggle');
+const hvFilterStyle=document.createElement('style');
+hvFilterStyle.textContent=`
+.hv-stock-filterbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(150px,190px) minmax(200px,240px)!important;gap:10px!important;align-items:center!important;margin-bottom:10px;overflow:visible!important}
+.hv-stock-filterbar>input{width:100%!important;min-width:0!important;height:44px;box-sizing:border-box}
+.hv-stock-filterbar>select{display:none!important}
+.hv-stock-filterbar>.hv-stock-brand,.hv-stock-filterbar>.hv-stock-description{min-width:0;width:100%;position:relative}
+.hv-stock-filterbar .hv-stock-toggle{height:44px;min-height:44px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:inherit;font-size:13px;padding-right:12px;box-sizing:border-box}
+.hv-stock-filterbar .hv-stock-dropdown{box-sizing:border-box;width:280px;max-width:calc(100vw - 40px);z-index:40}
+.hv-stock-filterbar .hv-stock-dropdown[hidden]{display:none!important}
+.hv-stock-filterbar .hv-stock-dropdown>input{min-width:0!important;width:100%!important;box-sizing:border-box;font-size:13px}
+.hv-stock-filterbar .hv-stock-dropdown label{font-size:13px;line-height:1.35}
+.hv-stock-filterbar .hv-stock-dropdown label input{min-width:0!important;accent-color:#0866b2}
+@media(max-width:760px){.hv-stock-filterbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.hv-stock-filterbar>input{grid-column:1/-1}.hv-stock-filterbar .hv-stock-brand .hv-stock-dropdown{left:0;right:auto}.hv-stock-filterbar .hv-stock-description .hv-stock-dropdown{right:0;left:auto}}
+`;
+document.head.append(hvFilterStyle);
 function filteredItems(){const q=search.value.trim().toLowerCase();return items.filter(r=>(r.partNumber+' '+r.partDescription).toLowerCase().includes(q)&&(!brandSelected.size||brandSelected.has(brandKey(r.brand)))&&(!descSelected.size||descSelected.has(descriptionKey(r.partDescription))));}
 const stockPanel=host.closest('.hv-panel');
 const stockHeading=stockPanel.querySelector('h2');
